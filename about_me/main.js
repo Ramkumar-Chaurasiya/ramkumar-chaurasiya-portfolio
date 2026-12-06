@@ -1,4 +1,4 @@
-const revealItems = [...document.querySelectorAll("[data-reveal]")];
+const revealItems = [...document.querySelectorAll("[data-reveal], .footer-cta")];
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 

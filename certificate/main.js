@@ -1,6 +1,45 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 
+document.body.classList.add("js-ready");
+
+const revealItems = [...document.querySelectorAll(
+  ".status-shell, .credential-section, .meta-section, .google-section, .science-section, .powerbi-section, .learning-certificates, " +
+  ".credential-heading > *, .credential-details-card, .meta-heading > *, .meta-credential, " +
+  ".google-heading > *, .google-credential, .science-heading > *, .science-credential, " +
+  ".learning-certificates-heading > *, .learning-certificate, .course-disclosure, .course-card"
+)];
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+} else if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -28px 0px" });
+  revealItems.forEach((item, index) => {
+    item.style.setProperty("--reveal-delay", `${(index % 6) * 65}ms`);
+    item.style.setProperty("--sweep-delay", `${(index % 5) * 1.2}s`);
+    revealObserver.observe(item);
+  });
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+document.querySelectorAll(".course-disclosure").forEach((disclosure) => {
+  disclosure.addEventListener("toggle", () => {
+    if (disclosure.open) {
+      disclosure.querySelectorAll(".course-card").forEach((card, index) => {
+        card.style.setProperty("--reveal-delay", `${index * 55}ms`);
+        card.classList.add("is-visible");
+      });
+    }
+  });
+});
+
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";

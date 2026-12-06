@@ -45,6 +45,19 @@ body::before { background-image: linear-gradient(90deg, rgb(5 15 28 / 83%) 0%, r
 .certificate-link:focus-visible { outline: 3px solid #64bdf7; outline-offset: 3px; }
 .education-note { display: flex; align-items: flex-start; gap: 8px; margin: 15px 2px 0; color: #9eb4c3; font-size: 10px; line-height: 1.7; }
 .education-note span { color: #79bdf0; font-size: 13px; }
+.nav-hire, .certificate-link { animation: cta-breathe 3.2s ease-in-out infinite; transform-origin: center; }
+.nav-hire:hover, .certificate-link:hover { animation-play-state: paused; }
+.education-records { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.education-records:hover { transform: translateY(-3px); border-color: rgb(112 186 240 / 34%); box-shadow: 0 22px 48px rgb(0 0 0 / 24%); }
+@keyframes cta-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+body.js-ready .education-intro > *, body.js-ready .education-records-heading, body.js-ready .education-table-wrap, body.js-ready .education-note { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .25, 1); transition-delay: var(--reveal-delay, 0ms); }
+body.js-ready .education-intro > *.is-visible, body.js-ready .education-records-heading.is-visible, body.js-ready .education-table-wrap.is-visible, body.js-ready .education-note.is-visible { opacity: 1; transform: translateY(0); }
+body.js-ready .education-table tbody tr { opacity: 0; transform: translateY(20px) scale(.985); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .25, 1); transition-delay: var(--reveal-delay, 0ms); }
+body.js-ready .education-table tbody tr.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
 @media (max-width: 800px) {
   .education-records { padding: 22px 18px; }
@@ -100,5 +113,40 @@ body::before { background-image: linear-gradient(90deg, rgb(5 15 28 / 83%) 0%, r
 
 @media (prefers-reduced-motion: reduce) {
   .education-intro, .education-table tbody tr { background-image: none; animation: none; opacity: 1; transform: none; }
+  body.js-ready .education-intro > *, body.js-ready .education-records-heading, body.js-ready .education-table-wrap, body.js-ready .education-table tbody tr, body.js-ready .education-note { opacity: 1; transform: none; transition: none; }
   .organization-logo { transition: none; }
+  .nav-hire, .footer-email, .certificate-link { animation: none; }
+}
+
+@keyframes footer-social-attention {
+  0%, 100% { transform: scale(1); box-shadow: 0 5px 16px rgb(0 0 0 / 12%); }
+  50% { transform: scale(1.055); box-shadow: 0 0 0 3px rgb(98 201 238 / 14%), 0 8px 22px rgb(39 180 230 / 30%); }
+}
+@keyframes footer-contact-attention {
+  0%, 48%, 100% { box-shadow: 0 5px 16px rgb(0 0 0 / 12%); }
+  62% { box-shadow: 0 0 0 4px rgb(98 201 238 / 18%), 0 8px 24px rgb(39 180 230 / 34%); }
+}
+.footer-socials a {
+  animation: footer-social-attention 5.2s ease-in-out infinite;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.footer-socials a:hover {
+  animation: none;
+  transform: translateY(-3px) scale(1.09);
+  box-shadow: 0 8px 24px rgb(39 180 230 / 32%);
+}
+.footer-socials a:hover img,
+.footer-socials a:hover svg { transform: scale(1.12); transition: transform .2s ease; }
+.footer-email {
+  animation: footer-contact-attention 2.8s ease-in-out infinite;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.footer-email:hover {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 8px 24px rgb(39 180 230 / 34%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-socials a, .footer-email { animation: none; }
 }
