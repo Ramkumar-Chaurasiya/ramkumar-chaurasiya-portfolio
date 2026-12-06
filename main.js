@@ -3,7 +3,7 @@ const primaryNav = document.querySelector("#primary-nav");
 
 document.body.classList.add("js-ready");
 
-const revealItems = [...document.querySelectorAll(".hero-copy > *, .hero-visual, .footer-cta")];
+const revealItems = [...document.querySelectorAll(".hero-copy > *, .hero-visual, .achievement-section, .footer-cta")];
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 } else if ("IntersectionObserver" in window) {
