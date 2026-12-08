@@ -45,7 +45,7 @@ if (hireDialog instanceof HTMLDialogElement) {
   document.querySelectorAll("[data-hire-trigger]").forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       if (typeof hireDialog.showModal !== "function") {
-        window.location.href = "logo/hire_me.pdf";
+        window.location.href = trigger.getAttribute("data-hire-fallback") || "logo/hire_me.pdf";
         return;
       }
       event.preventDefault();
