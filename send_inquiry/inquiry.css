@@ -147,6 +147,25 @@ body::before {
     pointer-events: none;
 }
 
+.inquiry-light-sweep {
+    position: absolute;
+    z-index: 0;
+    top: -18%;
+    bottom: -18%;
+    left: -38%;
+    width: 25%;
+    background: linear-gradient(90deg, transparent, rgba(98,201,238,.07) 40%, rgba(183,246,255,.2) 50%, rgba(98,201,238,.07) 60%, transparent);
+    content: "";
+    pointer-events: none;
+    transform: skewX(-18deg);
+    animation: inquiryLightSweep 8s ease-in-out infinite;
+}
+
+.inquiry-card > :not(.inquiry-light-sweep) {
+    position: relative;
+    z-index: 1;
+}
+
 .card-header {
     display: flex;
     align-items: center;
@@ -729,6 +748,11 @@ select option {
     50% { scale: 1.012; }
 }
 
+@keyframes inquiryLightSweep {
+    0%, 15% { left: -38%; }
+    80%, 100% { left: 115%; }
+}
+
 @keyframes formSectionEnter {
     from { opacity: 0; translate: 0 10px; }
     to { opacity: 1; translate: 0 0; }
@@ -847,6 +871,7 @@ select option {
 @media (prefers-reduced-motion: reduce) {
     .inquiry-card,
     .inquiry-card::before,
+    .inquiry-light-sweep,
     .background-orb,
     .owner-status span,
     .form-section,

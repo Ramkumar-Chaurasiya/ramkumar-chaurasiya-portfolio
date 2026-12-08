@@ -184,8 +184,16 @@ body.js-ready .footer-cta.is-visible { opacity: 1; transform: translateY(0); }
 .achievement-stat-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .achievement-stat strong { color: #f5d47f; font-family: var(--font-display); font-size: clamp(17px, 2vw, 22px); line-height: 1.15; }
 .achievement-stat > span:last-child { margin-top: 4px; color: #c2d3dc; font-size: 9px; font-weight: 700; line-height: 1.35; }
+.achievement-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .achievement-button { min-height: 48px; color: #fff; background: linear-gradient(110deg, #173e58, #147c73); border: 0; box-shadow: 0 8px 20px rgb(20 124 115 / 18%); }
 .achievement-button:hover { background: linear-gradient(110deg, #1d4b69, #0e625b); box-shadow: 0 12px 26px rgb(20 124 115 / 24%); }
+.achievement-hire-button { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(110deg, #078c70, #16ae91 55%, #36b7d2); animation: achievement-hire-glow 3.2s ease-in-out infinite, achievement-hire-zoom 3.2s ease-in-out infinite; }
+.achievement-hire-button::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(105deg, transparent 25%, rgb(255 255 255 / 38%) 48%, transparent 68%); content: ""; transform: translateX(-120%); animation: achievement-hire-shine 4s ease-in-out infinite; pointer-events: none; }
+.achievement-hire-button:hover { background: linear-gradient(110deg, #087c67, #11947f 55%, #258ba8); animation-play-state: paused; }
+.achievement-hire-button > span { position: relative; z-index: 1; font-size: 16px; }
+@keyframes achievement-hire-shine { 0%, 60% { transform: translateX(-120%); } 88%, 100% { transform: translateX(120%); } }
+@keyframes achievement-hire-glow { 0%, 100% { box-shadow: 0 8px 20px rgb(20 124 115 / 18%); } 50% { box-shadow: 0 0 0 3px rgb(98 201 238 / 18%), 0 10px 25px rgb(39 180 230 / 32%); } }
+@keyframes achievement-hire-zoom { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
 .achievement-visual { position: relative; min-width: 0; }
 .achievement-image-frame { position: relative; isolation: isolate; overflow: hidden; width: 100%; padding: 10px; background: #092641; border: 1px solid rgb(198 164 90 / 58%); border-radius: 14px; box-shadow: 0 24px 48px rgb(15 45 64 / 20%), 0 0 35px rgb(58 151 210 / 10%); transition: transform .35s ease, box-shadow .35s ease; }
 .achievement-image-frame::after { position: absolute; z-index: 2; inset: 10px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 8px; content: ""; pointer-events: none; }
@@ -380,7 +388,8 @@ body.js-ready .achievement-section.is-visible { opacity: 1; transform: translate
   .achievement-stat:last-child { min-height: 64px; display: grid; grid-column: 1 / -1; grid-template-columns: 27px auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
   .achievement-stat:last-child .achievement-stat-icon { margin: 0; }
   .achievement-stat:last-child > span:last-child { margin: 0; justify-self: end; text-align: right; }
-  .achievement-button { width: 100%; }
+  .achievement-actions { align-items: stretch; flex-direction: column; }
+  .achievement-actions .achievement-button { width: 100%; }
   .achievement-visual { width: min(100%, 520px); justify-self: center; }
   .achievement-score-accent { right: 8px; bottom: 8px; min-width: 48px; padding-inline: 5px; border-width: 2px; }
   .achievement-score-accent strong { font-size: 18px; }
@@ -403,7 +412,6 @@ body.js-ready .achievement-section.is-visible { opacity: 1; transform: translate
   .contact-card { align-items: flex-start; flex-direction: column; gap: 24px; padding: 38px 27px; }
   .hire-dialog-content { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
   .hire-dialog-photo { height: min(38vh, 250px); object-position: center 35%; }
-  .hire-dialog-copy .button { width: 100%; }
   .contact-decoration { right: -180px; bottom: -180px; }
   .footer-inner { min-height: 110px; flex-wrap: wrap; justify-content: space-between; padding-block: 17px; }
   .footer-inner p { order: 3; width: 100%; }

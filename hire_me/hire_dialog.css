@@ -1,0 +1,97 @@
+.hire-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hire-dialog-actions .hire-dialog-button {
+    position: relative;
+    isolation: isolate;
+    min-height: 46px;
+    flex: 1 1 180px;
+    gap: 8px;
+    padding: 0 15px;
+    overflow: hidden;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 7px 18px rgb(3 23 39 / 18%);
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: hire-dialog-button-glow 3.2s ease-in-out infinite, hire-dialog-button-breathe 3.2s ease-in-out infinite;
+}
+
+.hire-dialog-actions .hire-dialog-button::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, rgb(255 255 255 / 38%) 48%, transparent 68%);
+    content: "";
+    transform: translateX(-120%);
+    animation: hire-dialog-button-shine 4s ease-in-out infinite;
+}
+
+.hire-dialog-actions .hire-profile-button {
+    background: linear-gradient(110deg, #4b63d1, #8660db 55%, #b258c3);
+}
+
+.hire-dialog-actions .hire-request-button {
+    background: linear-gradient(110deg, #078c70, #16ae91 55%, #36b7d2);
+    animation-delay: .3s;
+}
+
+.hire-dialog-actions .hire-dialog-button:hover {
+    box-shadow: 0 10px 25px rgb(34 121 173 / 35%);
+    transform: translateY(-3px);
+    animation-play-state: paused;
+}
+
+.hire-dialog-actions .hire-dialog-button:hover::before {
+    animation-play-state: paused;
+}
+
+.hire-dialog-actions .hire-dialog-button:focus-visible {
+    outline: 3px solid #62c9ee;
+    outline-offset: 3px;
+}
+
+.hire-dialog-actions .hire-dialog-button > span {
+    position: relative;
+    z-index: 1;
+    font-size: 15px;
+}
+
+@keyframes hire-dialog-button-shine {
+    0%, 60% { transform: translateX(-120%); }
+    88%, 100% { transform: translateX(120%); }
+}
+
+@keyframes hire-dialog-button-glow {
+    0%, 100% { box-shadow: 0 7px 18px rgb(3 23 39 / 18%); }
+    50% { box-shadow: 0 0 0 3px rgb(98 201 238 / 18%), 0 9px 23px rgb(39 180 230 / 32%); }
+}
+
+@keyframes hire-dialog-button-breathe {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.035; }
+}
+
+@media (max-width: 720px) {
+    .hire-dialog-actions {
+        flex-direction: column;
+    }
+
+    .hire-dialog-actions .hire-dialog-button {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hire-dialog-actions .hire-dialog-button,
+    .hire-dialog-actions .hire-dialog-button::before {
+        animation: none;
+        transition: none;
+    }
+}
